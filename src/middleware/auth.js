@@ -34,8 +34,16 @@ function assertJwtConfig() {
   }
 }
 
+// Only ACCESS tokens open a socket or call the REST routes. The main backend
+// signs refresh tokens (`typ: 'refresh'`) and sign-in challenge tokens
+// (`typ: 'mfa'`) too, and a refresh token lives far longer than an access
+// token. Tokens minted before `typ` existed carry none and are still accepted,
+// exactly as the main backend's isAccessToken() does.
+const isAccessToken = (decoded) => !decoded.typ || decoded.typ === 'access';
+
 function decodeToken(token) {
   const decoded = jwt.verify(token, process.env.JWT_SECRET);
+  if (!isAccessToken(decoded)) throw new Error(`a ${decoded.typ} token is not an access token`);
   const id = decoded[ID_CLAIM] || decoded.id || decoded._id || decoded.userId;
   const role = decoded[ROLE_CLAIM] || decoded.userType || decoded.role;
   if (!id) throw new Error('token has no recognizable user id claim');
@@ -77,4 +85,4 @@ function socketAuth(socket, next) {
   }
 }
 
-module.exports = { protect, socketAuth, decodeToken, assertJwtConfig };
+module.exports = { protect, socketAuth, decodeToken, assertJwtConfig, isAccessToken };

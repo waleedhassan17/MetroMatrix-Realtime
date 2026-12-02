@@ -77,7 +77,6 @@ const EMITTABLE_EVENTS = new Set([
   'payment_requested', // room-targeted: provider asked the customer to pay
   'payment_received', // room-targeted: the customer actually paid
   'provider_nearby', // room-targeted: the provider is ~5 minutes away
-  'identity_verified', // room-targeted: the customer verified the provider at the door
 
   // Healthcare
   'appointment_status_changed',
@@ -160,7 +159,6 @@ const PUSHABLE_TYPES = new Set([
   'booking_nearby', // customer: the provider is about 5 minutes away
   'booking_reminder', // both: an accepted job starts within the hour
   'review_received', // provider: a customer reviewed a finished job
-  'identity_verified', // provider: the customer confirmed their identity at the door
 
   // Healthcare — every appointment notice in the inbox also arrives as a push.
   'appointment_update', // booked / confirmed / cancelled / rescheduled / completed
@@ -179,7 +177,6 @@ const PUSHABLE_TYPES = new Set([
 const PUSH_TTL_SECONDS = {
   video_call_starting: 15 * 60,
   booking_nearby: 15 * 60,
-  identity_verified: 15 * 60,
   appointment_reminder: 2 * 60 * 60,
   booking_reminder: 2 * 60 * 60,
 };

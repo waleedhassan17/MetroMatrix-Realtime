@@ -27,7 +27,7 @@ third shared value, `INTERNAL_API_KEY` (`x-internal-key` header):
 | Direction | Route | Why |
 |---|---|---|
 | main → realtime | `POST /api/internal/emit` | room / per-user socket events (booking + appointment status, payments, nearby) — allow-listed |
-| main → realtime | `POST /api/internal/push` | push to a user's devices via Expo (FCM on Android) — allow-listed by type (`PUSHABLE_TYPES` in `src/routes/index.js`, incl. `identity_verified`) |
+| main → realtime | `POST /api/internal/push` | push to a user's devices via Expo (FCM on Android) — allow-listed by type (`PUSHABLE_TYPES` in `src/routes/index.js`) |
 | main → realtime | `GET /api/internal/stats` | live usage counts for the admin dashboard (no identities) |
 | realtime → main | `POST /api/internal/homeservice/bookings/:id/nearby` | the provider's live position is ~5 min from the customer (positions are never stored, so only this service can see it) |
 | realtime → main | `POST /api/internal/scheduler/tick` | every ~5 min: reminders and expiry (Vercel has no long-lived process) |
@@ -160,7 +160,6 @@ never learns whether the room exists.
 | `server_shutdown` | all | `{ reconnectInMs }` — dyno cycling |
 | `booking_status_changed` / `payment_requested` / `payment_received` / `payment_status_changed` | room | relayed from the main API (`/api/internal/emit`) |
 | `provider_nearby` | room | `{ bookingId, etaMinutes, distanceMeters }` — once per trip |
-| `identity_verified` | room | `{ bookingId, method: 'nfc'\|'qr'\|'code', verifiedAt }` — the customer checked the provider's ID at the door |
 
 `call_busy` goes to the caller alone; broadcasting it would tell the busy callee
 about a ring they never received.
